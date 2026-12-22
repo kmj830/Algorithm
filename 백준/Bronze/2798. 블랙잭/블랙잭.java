@@ -25,13 +25,15 @@ public class Main {
             if (cards[i]>=m) break;
             for (int j = i+1; j < n; j++) {
                 if (cards[i]+cards[j]>=m) break;
+                int sumTwo=cards[i]+cards[j];
                 for (int k = j+1; k < n; k++) {
-                    if (cards[i]+cards[j]+cards[k]>m) break;
-                    if (cards[i]+cards[j]+cards[k]==m){
+                    int now = sumTwo+cards[k];
+                    if (now>m) break;
+                    if (now==m){
                         result = m;
                         break;
                     }
-                    if (cards[i]+cards[j]+cards[k]>result) result=cards[i]+cards[j]+cards[k];
+                    if (now>result) result=now;
                 }
             }
         }
