@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -14,16 +15,23 @@ public class Main {
         for (int i = 0; i < n; i++) {
             cards[i]=Integer.parseInt(st.nextToken());
         }
+
+        Arrays.sort(cards);
         int result=0;
-        int now;
+
+
 
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (i==j) continue;
-                for (int k = 0; k < n; k++) {
-                    if (i==k || j==k) continue;
-                    now = cards[i]+cards[j]+cards[k];
-                    if (now<=m && now>result) result=now;
+            if (cards[i]>=m) break;
+            for (int j = i+1; j < n; j++) {
+                if (cards[i]+cards[j]>=m) break;
+                for (int k = j+1; k < n; k++) {
+                    if (cards[i]+cards[j]+cards[k]>m) break;
+                    if (cards[i]+cards[j]+cards[k]==m){
+                        result = m;
+                        break;
+                    }
+                    if (cards[i]+cards[j]+cards[k]>result) result=cards[i]+cards[j]+cards[k];
                 }
             }
         }
