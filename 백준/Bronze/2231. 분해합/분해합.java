@@ -5,17 +5,19 @@ import java.io.InputStreamReader;
 public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        int num = Integer.parseInt(br.readLine());
+        String input = br.readLine();
+        int num = Integer.parseInt(input);
+        int len = input.length();
         int result = 0;
-        for (int i = 0; i < num; i++) {
-            int a = 0;
+        int start = Math.max(1, num - (len * 9));
+        for (int i = start; i < num; i++) {
+            int a = i;
             int tmp = i;
-            while (tmp >= 10) {
+            while (tmp > 0) {
                 a += tmp % 10;
                 tmp /= 10;
             }
-            a += tmp;
-            if (a + i == num) {
+            if (a == num) {
                 result=i;
                 break;
             }
