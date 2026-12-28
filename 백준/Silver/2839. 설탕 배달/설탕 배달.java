@@ -8,12 +8,9 @@ public class Main
     int n = Integer.parseInt(br.readLine());
     int five, three;
     int result = -1;
-    five=n/5;
-    for(int i=five;i>=0;i--){
-      int r = n-i*5;
-      if (r%3==0){
-        three=r/3;
-        result = i + three;
+    for(int i=n/5;i>=0;i--){
+      if ((n-i*5)%3==0){
+        result = i + (n-i*5)/3;
         break;
       }
     }
