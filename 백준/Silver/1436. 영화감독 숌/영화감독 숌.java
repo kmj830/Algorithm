@@ -7,11 +7,10 @@ public class Main
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
     int n = Integer.parseInt(br.readLine());
     int tmp=0;
-    int num=0;
+    int num=665;
     while(tmp<n){
         num+=1;
-        String numString = num+"";
-        if(numString.contains("666")){
+        if((num+"").contains("666")){
           tmp+=1;
         }
     }
