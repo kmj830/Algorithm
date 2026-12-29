@@ -13,10 +13,11 @@ public class Main
     }
 
     Arrays.sort(arr);
-
+    StringBuilder sb = new StringBuilder();
     for( Node i : arr){
-      System.out.println(i);
+      sb.append(i);
     }
+    System.out.print(sb);
 	}
   static class Node implements Comparable<Node>{
     int id;
@@ -30,7 +31,7 @@ public class Main
 
     @Override
     public String toString(){
-      return age + " " + name;
+      return age + " " + name+"\n";
     }
     
     @Override
