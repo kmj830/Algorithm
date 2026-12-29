@@ -16,8 +16,10 @@ public class Main
       }
       return Integer.compare(a.length(), b.length());
     });
+    StringBuilder sb = new StringBuilder();
     for(String s : list){
-      System.out.println(s);
+      sb.append(s).append('\n');
     }
+    System.out.print(sb);
 	}
 }
