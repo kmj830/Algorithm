@@ -7,21 +7,19 @@ public class Main{
     StringBuilder sb = new StringBuilder();
     int n = Integer.parseInt(br.readLine());
     StringTokenizer st = new StringTokenizer(br.readLine());
-    int[][] arr = new int[n][2];
+    int[] arr = new int[n];
     for(int i=0;i<n;i++){
-      arr[i][0]=Integer.parseInt(st.nextToken());
-      arr[i][1]=i;
+      arr[i]=Integer.parseInt(st.nextToken());
     }
-    Set<Integer> set = new LinkedHashSet<>();
+    Set<Integer> set = new HashSet<>();
     for(int i=0;i<n;i++){
-      set.add(arr[i][0]);
+      set.add(arr[i]);
     }
     int[] uniqueArr = set.stream().mapToInt(Integer::intValue).toArray();
     Arrays.sort(uniqueArr);
 
     for(int i=0;i<n;i++){
-      arr[i][1] = Arrays.binarySearch(uniqueArr, arr[i][0]);
-      sb.append(arr[i][1]).append(" ");
+      sb.append(Arrays.binarySearch(uniqueArr, arr[i])).append(" ");
     }
     System.out.print(sb);
   }
