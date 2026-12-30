@@ -7,7 +7,7 @@ public class Main {
       StringTokenizer st = new StringTokenizer(br.readLine());
       int n = Integer.parseInt(st.nextToken());
       int m = Integer.parseInt(st.nextToken());
-      Set<String> set = new HashSet<>();
+      Set<String> set = new HashSet<>((int) (n/0.75f) + 1);
       for(int i=0;i<n;i++){
         set.add(br.readLine());
       }
