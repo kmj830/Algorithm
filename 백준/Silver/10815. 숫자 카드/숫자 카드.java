@@ -14,10 +14,10 @@ public class Main {
       st = new StringTokenizer(br.readLine());
       StringBuilder sb = new StringBuilder();
       for(int i=0;i<m;i++){
-        if(card.add(Integer.parseInt(st.nextToken()))){
-          sb.append("0 ");
-        }else{
+        if(card.contains(Integer.parseInt(st.nextToken()))){
           sb.append("1 ");
+        }else{
+          sb.append("0 ");
         }
       }
       System.out.print(sb);
