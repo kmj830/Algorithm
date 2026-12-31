@@ -8,19 +8,17 @@ public class Main{
     int n = Integer.parseInt(st.nextToken());
     int m = Integer.parseInt(st.nextToken());
     Set<Integer> nSet = new HashSet<>();
-    Set<Integer> mSet = new HashSet<>();
     st=new StringTokenizer(br.readLine());
     for(int i=0;i<n;i++){
       nSet.add(Integer.parseInt(st.nextToken()));
     }
+    int intersectionCount=0;
     st=new StringTokenizer(br.readLine());
     for(int i=0;i<m;i++){
-      mSet.add(Integer.parseInt(st.nextToken()));
+      if (nSet.contains(Integer.parseInt(st.nextToken()))){
+        intersectionCount++;
+      }
     }
-    Set<Integer> tmpSet = new HashSet<>(nSet);
-    tmpSet.addAll(mSet);
-    nSet.retainAll(mSet);
-    tmpSet.removeAll(nSet);
-    System.out.print(tmpSet.size());
+    System.out.print(n+m-2*intersectionCount);
   }
 }
