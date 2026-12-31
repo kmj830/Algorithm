@@ -1,35 +1,30 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.*;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringBuilder sb = new StringBuilder();
-
-        int[] temp = Arrays.stream(br.readLine().split(" ")).mapToInt(Integer::parseInt).toArray();
-        int n = temp[0];
-        int m = temp[1];
-
-        HashMap<Integer, String> pokemonList1 = new HashMap<>();
-        HashMap<String, Integer> pokemonList2 = new HashMap<>();
-
-        for (int i = 1; i < n+1; i++) {
-            String input = br.readLine();
-            pokemonList1.put(i, input);
-            pokemonList2.put(input, i);
+    public static void main(String[] args) throws IOException{
+      BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+      StringTokenizer st = new StringTokenizer(br.readLine());
+      int n = Integer.parseInt(st.nextToken());
+      int m = Integer.parseInt(st.nextToken());
+      Map<String, String> keyToVal = new HashMap<>();
+      Map<String, String> valToKey = new HashMap<>();
+      for(int i=1;i<=n;i++){
+        String name = br.readLine();
+        String num = Integer.toString(i);
+        keyToVal.put(num,name);
+        valToKey.put(name,num);
+      }
+      StringBuilder sb = new StringBuilder();
+      for(int i=0;i<m;i++){
+        String q = br.readLine();
+        if (keyToVal.containsKey(q)){
+          sb.append(keyToVal.get(q));
+        }else{
+          sb.append(valToKey.get(q));
         }
-
-        for (int i = 0; i < m; i++) {
-            String input = br.readLine();
-            try {
-                int pokemonNumber = Integer.parseInt(input);
-                sb.append(pokemonList1.get(pokemonNumber)).append("\n");
-            } catch (NumberFormatException e) {
-                sb.append(pokemonList2.get(input)).append("\n");
-            }
-        }
-        System.out.println(sb);
+        sb.append("\n");
+      }
+      System.out.print(sb);
     }
 }
