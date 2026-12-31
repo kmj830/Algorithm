@@ -1,29 +1,33 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.*;
-import java.io.*;
 
-public class Main{
-  public static void main(String[] args) throws IOException {
-    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-    StringTokenizer st = new StringTokenizer(br.readLine());
-    int n = Integer.parseInt(st.nextToken());    
-    int m = Integer.parseInt(st.nextToken());    
-    Set<String> set = new HashSet<>();
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringBuilder sb = new StringBuilder();
 
-  for(int i=0;i<n;i++){
-    set.add(br.readLine());
-  }
-  Set<String> list = new TreeSet<>();
-  for(int i=0;i<m;i++){
-    String name = br.readLine();
-    if (set.contains(name)){
-      list.add(name);
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        int n = Integer.parseInt(st.nextToken()), m = Integer.parseInt(st.nextToken());
+
+        HashSet<String> setN = new HashSet<>();
+        for (int i = 0; i < n; i++) {
+            setN.add(br.readLine());
+        }
+
+        HashSet<String> setM = new HashSet<>();
+        for (int i = 0; i < m; i++) {
+            setM.add(br.readLine());
+        }
+
+        setN.retainAll(setM);
+        ArrayList<String> result = new ArrayList<>(setN);
+        result.sort(Comparator.naturalOrder());
+        System.out.println(result.size());
+        for (String s : result) {
+            sb.append(s).append("\n");
+        }
+        System.out.println(sb);
     }
-  }
-  StringBuilder sb = new StringBuilder();
-  sb.append(list.size()).append("\n");
-  for(String i : list){
-    sb.append(i).append("\n");
-  }
-  System.out.print(sb);
-  }
 }
