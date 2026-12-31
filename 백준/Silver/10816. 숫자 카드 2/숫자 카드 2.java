@@ -9,24 +9,14 @@ public class Main{
     Map<Integer, Integer> cards = new HashMap<>();
     for(int i=0;i<n;i++){
       int num = Integer.parseInt(st.nextToken());
-      if (cards.containsKey(num)){
-        cards.put(num,cards.get(num)+1);
-      }else{
-        cards.put(num,1);
-      }
+      cards.put(num, cards.getOrDefault(num,0)+1);
     }
 
     StringBuilder sb = new StringBuilder();
     int m = Integer.parseInt(br.readLine());
     st=new StringTokenizer(br.readLine());
     for(int i=0;i<m;i++){
-      int tmp = Integer.parseInt(st.nextToken());
-      if(cards.containsKey(tmp)){
-        sb.append(cards.get(tmp));
-      }else{
-        sb.append(0);
-      }
-      sb.append(" ");
+      sb.append(cards.getOrDefault(Integer.parseInt(st.nextToken()),0)).append(' ');
     }
     System.out.print(sb);
   }
